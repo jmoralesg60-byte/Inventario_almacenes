@@ -1,0 +1,42 @@
+{% extends "./base.html" %}
+
+{% block title %} Compra de Productos {% endblock %}
+
+{% block body %}
+<div class="row">
+    <div class="col-sm-12 col-md-6 col-lg-5 col-xl-4 mx-auto mb-5">
+        <h2>Comprar Producto</h2>
+        <div class="card">
+            <div class="card-body">
+                <form action="/guardarCompra/" method="POST"> {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small">Código</label>
+                        <input type="text" id="txtCodigo" name="txtCodigo" value="{{producto.codigo}}" class="form-control" readonly required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small">Nombre del Producto</label>
+                        <input type="text" id="txtNombre" name="txtNombre" value="{{producto.nombre}}" class="form-control" readonly required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-secondary small">Precio de Compra</label>
+                        <input type="text" id="numPrecio" name="numPrecio" value="Q. {{producto.precio}}" class="form-control" readonly required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="numCantidad" class="form-label text-primary font-weight-bold">Cantidad de producto comprado</label>
+                        <input type="number" id="numCantidad" name="numCantidad" class="form-control border-primary" placeholder="¿Cuántas unidades se compraron?" min="1" step="1" required autofocus>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">Confirmar Compra</button>
+                        <a href="/inventario/" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
